@@ -18,7 +18,7 @@ A lightweight topbar icon and dropdown system built for **Vortex Studio** UI. It
 
 ## Setup
 
-1. Place the `Icon` module in `ReplicatedStorage` (for example, `ReplicatedStorage.Icon`).
+1. Place the `VortexTopBar` module in `ReplicatedStorage` (for example, `ReplicatedStorage.VortexTopBar`).
 2. Require the module from a client script (for example, inside `StarterPlayerScripts`).
 3. Use `/texture/<AssetId>` paths for images (handled automatically when passing a numeric asset ID to `SetImage`, `SetSelectedImage`, or dropdown `Image` entries).
 
@@ -28,7 +28,7 @@ A lightweight topbar icon and dropdown system built for **Vortex Studio** UI. It
 
 ```lua
 task.wait(1)
-local VortexTopBar = require(game:GetService("ReplicatedStorage").Icon)
+local VortexTopBar = require(game:GetService("ReplicatedStorage").VortexTopBar)
 
 local icon = VortexTopBar.new()
 icon:SetImage(12072, 0.75)         -- deselected
@@ -56,10 +56,10 @@ icon:SetDropdown({
 
 ## API Reference
 
-- **`Icon.new()`** — Creates a new topbar icon button, connects hover/click events, and adds it to `Icon.Buttons`.
+- **`VortexTopBar.new()`** — Creates a new topbar icon button, connects hover/click events, and adds it to `VortexTopBar.Buttons`.
 - **`icon:SetImage(imageID, size?)`** — Sets the default `/texture/` image and optional scale size for the icon.
 - **`icon:SetSelectedImage(imageID, size?)`** — Sets the `/texture/` image and optional scale size used when `IsActive` is `true`.
 - **`icon:SetColorLock(locked)`** — Locks (`true`) or unlocks (`false`) automatic `ImageColor3` updates on hover, active, and default states.
 - **`icon:SetDropdown(items)`** — Builds or replaces a dropdown menu under the button. Each item supports `{ Text: string, Image: number?, Callback: (() -> ())? }`.
-- **`Icon:SetEnabled(state)`** — Shows or hides `VortexTopBar_Gui`, refreshes button visuals, and hides/restores open dropdowns.
-- **`icon:Destroy()`** — Disconnects button and dropdown connections, destroys the button UI, and removes it from `Icon.Buttons`.
+- **`VortexTopBar:SetEnabled(state)`** — Shows or hides `VortexTopBar_Gui`, refreshes button visuals, and hides/restores open dropdowns.
+- **`icon:Destroy()`** — Disconnects button and dropdown connections, destroys the button UI, and removes it from `VortexTopBar.Buttons`.****
