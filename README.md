@@ -27,18 +27,18 @@ A lightweight topbar icon and dropdown system built for **Vortex Studio** UI. It
 ## Quick Example
 
 ```lua
-task.wait(1)
-local VortexTopBar = require(game:GetService("ReplicatedStorage").VortexTopBar)
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local VortexTopBar = require(ReplicatedStorage.VortexTopBar)
 
-local icon = VortexTopBar.new()
-icon:SetImage(12072, 0.75)         -- deselected
-icon:SetSelectedImage(12073, 0.75) -- selected
-icon:SetColorLock(true)            -- keeps icon ImageColor3 unchanged on hover/select/deselect
+local ICON_DEFAULT_ID = 12072
+local ICON_SELECTED_ID = 12073
+local ICON_SCALE = 0.75
+local LOCK_ICON_COLOR = true
 
-icon:SetDropdown({
+local DROPDOWN_ITEMS = {
 	{
 		Text = "Option 1",
-		Image = 2781, -- becomes "/texture/2781"
+		Image = 12072, -- becomes "/texture/2781"
 		Callback = function()
 			print("Clicked Option 1")
 		end,
@@ -49,7 +49,12 @@ icon:SetDropdown({
 			print("Clicked Option 2")
 		end,
 	},
-})
+}
+local icon = VortexTopBar.new()
+icon:SetImage(ICON_DEFAULT_ID, ICON_SCALE)
+icon:SetSelectedImage(ICON_SELECTED_ID, ICON_SCALE)
+icon:SetColorLock(LOCK_ICON_COLOR)
+icon:SetDropdown(DROPDOWN_ITEMS)
 ```
 
 ---
